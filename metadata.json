@@ -1,0 +1,6 @@
+{
+  "name": "Projectai — Gestió de Projectes Gelatinosa",
+  "description": "Espai de productivitat per organitzar projectes en carpetes, fusionar-los i fer-ne el seguiment amb estètica Liquid Glass gelatinosa i Mona Sans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

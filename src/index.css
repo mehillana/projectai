@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Mona Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: 'Mona Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #eef2f7;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark html,
+  .dark body {
+    background-color: #070a11;
+    color: #f8fafc;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ultra-transparent colorless gelatinous liquid-glass surfaces */
+:root {
+  --gelatin-blur: 7px;
+  --gelatin-sat: 1.25;
+  --gelatin-bright: 1.05;
+  --gelatin-top-alpha: 0.22;
+  --gelatin-mid-alpha: 0.04;
+  --gelatin-bot-alpha: 0.14;
+}
+
+[data-clarity='crystal'] {
+  --gelatin-blur: 3px;
+  --gelatin-sat: 1.15;
+  --gelatin-bright: 1.04;
+  --gelatin-top-alpha: 0.14;
+  --gelatin-mid-alpha: 0.02;
+  --gelatin-bot-alpha: 0.08;
+}
+
+[data-clarity='jelly'] {
+  --gelatin-blur: 7px;
+  --gelatin-sat: 1.25;
+  --gelatin-bright: 1.05;
+  --gelatin-top-alpha: 0.22;
+  --gelatin-mid-alpha: 0.04;
+  --gelatin-bot-alpha: 0.14;
+}
+
+[data-clarity='ultra'] {
+  --gelatin-blur: 11px;
+  --gelatin-sat: 1.38;
+  --gelatin-bright: 1.07;
+  --gelatin-top-alpha: 0.28;
+  --gelatin-mid-alpha: 0.03;
+  --gelatin-bot-alpha: 0.18;
+}
+
+[data-clarity='silk'] {
+  --gelatin-blur: 14px;
+  --gelatin-sat: 1.22;
+  --gelatin-bright: 1.03;
+  --gelatin-top-alpha: 0.36;
+  --gelatin-mid-alpha: 0.14;
+  --gelatin-bot-alpha: 0.24;
+}
+
+.gelatin-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, var(--gelatin-top-alpha)) 0%,
+    rgba(255, 255, 255, var(--gelatin-mid-alpha)) 50%,
+    rgba(255, 255, 255, var(--gelatin-bot-alpha)) 100%
+  );
+  backdrop-filter: blur(var(--gelatin-blur)) saturate(var(--gelatin-sat)) brightness(var(--gelatin-bright));
+  -webkit-backdrop-filter: blur(var(--gelatin-blur)) saturate(var(--gelatin-sat)) brightness(var(--gelatin-bright));
+  border: 1.5px solid rgba(255, 255, 255, 0.68);
+  box-shadow:
+    0 22px 48px -16px rgba(15, 23, 42, 0.22),
+    0 2px 6px rgba(255, 255, 255, 0.2),
+    inset 0 2.5px 6px rgba(255, 255, 255, 0.94),
+    inset 0 -10px 22px rgba(255, 255, 255, 0.24);
+}
+
+.dark .gelatin-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 26px 56px -16px rgba(0, 0, 0, 0.6),
+    inset 0 2px 5px rgba(255, 255, 255, 0.4),
+    inset 0 -10px 20px rgba(255, 255, 255, 0.08);
+}
+
+.gelatin-surface-strong {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.44) 0%,
+    rgba(255, 255, 255, 0.18) 52%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  backdrop-filter: blur(10px) saturate(1.25) brightness(1.04);
+  -webkit-backdrop-filter: blur(10px) saturate(1.25) brightness(1.04);
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 32px 72px -16px rgba(15, 23, 42, 0.3),
+    inset 0 3px 6px rgba(255, 255, 255, 0.95),
+    inset 0 -10px 24px rgba(255, 255, 255, 0.3);
+}
+
+.dark .gelatin-surface-strong {
+  background: linear-gradient(
+    150deg,
+    rgba(18, 22, 30, 0.62) 0%,
+    rgba(12, 14, 20, 0.46) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.26);
+  box-shadow:
+    0 34px 72px -16px rgba(0, 0, 0, 0.75),
+    inset 0 2px 4px rgba(255, 255, 255, 0.34),
+    inset 0 -10px 22px rgba(255, 255, 255, 0.08);
+}
+
+/* Squishy gelatin elastic physics */
+.gelatin-squish {
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.85, 0.55, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
+}
+
+.gelatin-squish:hover {
+  transform: translateY(-2px) scale(1.022, 0.982);
+}
+
+.gelatin-squish:active {
+  transform: scale(0.955, 1.048);
+}
+
+@keyframes jellyPulse {
+  0% {
+    transform: scale(1, 1);
+  }
+  25% {
+    transform: scale(1.055, 0.945);
+  }
+  50% {
+    transform: scale(0.968, 1.035);
+  }
+  75% {
+    transform: scale(1.018, 0.985);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes gelatinBlobMorph {
+  0%,
+  100% {
+    border-radius: 56% 44% 60% 40% / 46% 58% 42% 54%;
+  }
+  33% {
+    border-radius: 44% 56% 42% 58% / 58% 44% 56% 42%;
+  }
+  66% {
+    border-radius: 60% 40% 52% 48% / 42% 54% 46% 58%;
+  }
+}
+
+@keyframes zeroGravityFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-0.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.6deg);
+  }
+}
+
+.animate-jelly-pop {
+  animation: jellyPulse 560ms cubic-bezier(0.34, 1.7, 0.55, 1);
+}
+
+.gelatin-blob {
+  border-radius: 54% 46% 58% 42% / 48% 56% 44% 52%;
+  animation: gelatinBlobMorph 6.2s ease-in-out infinite;
+}
+
+.gelatin-white-surface {
+  background: linear-gradient(
+    148deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(248, 250, 252, 0.52) 48%,
+    rgba(255, 255, 255, 0.84) 100%
+  );
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 28px 54px -22px rgba(15, 23, 42, 0.14),
+    0 4px 14px -2px rgba(15, 23, 42, 0.05),
+    inset 0 4px 10px rgba(255, 255, 255, 1),
+    inset 0 -14px 26px rgba(203, 213, 225, 0.24);
+}
+
+.gelatin-mega-squish {
+  transition:
+    transform 480ms cubic-bezier(0.34, 2.05, 0.5, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gelatin-mega-squish:hover {
+  transform: translateY(-4px) scale(1.032, 0.968);
+}
+
+.gelatin-mega-squish:active {
+  transform: scale(0.935, 1.068);
+}
+
+.animate-zero-gravity {
+  animation: zeroGravityFloat 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gelatin-squish:hover,
+  .gelatin-squish:active,
+  .animate-jelly-pop,
+  .gelatin-blob {
+    transform: none !important;
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

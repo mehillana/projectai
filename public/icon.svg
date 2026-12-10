@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </radialGradient>
+    <radialGradient id="jellyBody" cx="34%" cy="28%" r="68%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
+      <stop offset="45%" stop-color="#f8fafc" stop-opacity="0.72" />
+      <stop offset="78%" stop-color="#cbd5e1" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.92" />
+    </radialGradient>
+    <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="50%" stop-color="#94a3b8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95" />
+    </linearGradient>
+    <filter id="softDrop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0f172a" flood-opacity="0.16" />
+    </filter>
+  </defs>
+
+  <!-- Crisp studio squircle tile -->
+  <rect width="512" height="512" rx="116" fill="url(#bgGlow)" />
+
+  <!-- Organic Colorless Gelatin Orb -->
+  <g filter="url(#softDrop)">
+    <path
+      d="M262 84 C362 84, 424 148, 422 246 C420 348, 354 426, 250 424 C146 422, 86 356, 90 254 C94 152, 162 84, 262 84 Z"
+      fill="url(#jellyBody)"
+      stroke="url(#rimHighlight)"
+      stroke-width="8"
+    />
+  </g>
+
+  <!-- Top glossy specular highlight -->
+  <ellipse
+    cx="208"
+    cy="158"
+    rx="74"
+    ry="32"
+    transform="rotate(-18 208 158)"
+    fill="#ffffff"
+    fill-opacity="0.92"
+  />
+  <circle cx="318" cy="144" r="14" fill="#ffffff" fill-opacity="0.88" />
+
+  <!-- Inner dark typographic core mark "P" -->
+  <path
+    d="M214 316 V196 H266 C296 196, 314 212, 314 238 C314 264, 296 280, 266 280 H238 V316 H214 Z M238 258 H263 C279 258, 289 250, 289 238 C289 226, 279 218, 263 218 H238 V258 Z"
+    fill="#0f172a"
+  />
+</svg>
