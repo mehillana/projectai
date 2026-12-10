@@ -43,9 +43,9 @@ import { advanceKonamiBuffer } from './utils/secretEasterEggs';
 import { runGelatinNaturalAction } from './utils/gelatinNaturalEngine';
 
 function isUnknownPath(pathname: string): boolean {
-  return pathname !== '/' && pathname !== '/index.html';
+  const appPath = pathname.replace(/^\/projectai(?=\/|$)/, '') || '/';
+  return appPath !== '/' && appPath !== '/index.html';
 }
-
 export default function App() {
   const [state, setState] = useState<ProjectaiState>(() => {
     const loaded = loadProjectaiState();
