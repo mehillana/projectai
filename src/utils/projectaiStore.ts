@@ -100,6 +100,9 @@ export interface BackdropTheme {
   accentHex: string;
 }
 
+const backdropAsset = (filename: string): string =>
+  `${import.meta.env.BASE_URL}src/assets/images/${filename}`;
+
 export const PROJECTAI_BACKDROPS: BackdropTheme[] = [
   {
     id: 'blank',
@@ -111,35 +114,35 @@ export const PROJECTAI_BACKDROPS: BackdropTheme[] = [
   {
     id: 'alabaster',
     name: 'Ondulacions Alabastre',
-    imageUrl: '/src/assets/images/wallpaper_alabaster_silk_1796822853826.jpg',
+    imageUrl: backdropAsset('wallpaper_alabaster_silk_1796822853826.jpg'),
     isDark: false,
     accentHex: '#475569',
   },
   {
     id: 'cosmic_pearl',
     name: 'Galàxia Perla',
-    imageUrl: '/src/assets/images/wallpaper_cosmic_pearl_1796822856420.jpg',
+    imageUrl: backdropAsset('wallpaper_cosmic_pearl_1796822856420.jpg'),
     isDark: false,
     accentHex: '#475569',
   },
   {
     id: 'quartz',
     name: 'Cristalls de Quars',
-    imageUrl: '/src/assets/images/wallpaper_quartz_studio_1796822854373.jpg',
+    imageUrl: backdropAsset('wallpaper_quartz_studio_1796822854373.jpg'),
     isDark: false,
     accentHex: '#64748b',
   },
   {
     id: 'obsidian',
     name: 'Mercuri Fosc',
-    imageUrl: '/src/assets/images/wallpaper_obsidian_mercury_1796822858804.jpg',
+    imageUrl: backdropAsset('wallpaper_obsidian_mercury_1796822858804.jpg'),
     isDark: true,
     accentHex: '#e2e8f0',
   },
   {
     id: 'nocturnal',
     name: 'Atri Nocturn',
-    imageUrl: '/src/assets/images/backdrop_nocturnal_ribbons_1796754355202.jpg',
+    imageUrl: backdropAsset('backdrop_nocturnal_ribbons_1796754355202.jpg'),
     isDark: true,
     accentHex: '#f59e0b',
   },
