@@ -1,5 +1,5 @@
-const CACHE_NAME = 'projectai-gelatin-v1';
-const PRECACHE_URLS = ['/', '/index.html', '/icon.svg', '/manifest.webmanifest'];
+const CACHE_NAME = 'projectai-gelatin-v2';
+const PRECACHE_URLS = ['./', './index.html', './icon.svg', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

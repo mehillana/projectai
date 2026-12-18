@@ -42,8 +42,16 @@ import {
 import { advanceKonamiBuffer } from './utils/secretEasterEggs';
 import { runGelatinNaturalAction } from './utils/gelatinNaturalEngine';
 
+// L'app pot viure a l'arrel (projectai.mehillana.cat) o a /projectai/ (GitHub Pages)
+const BASE_PATH =
+  typeof window !== 'undefined' && /^\/projectai(?=\/|$)/.test(window.location.pathname) ? '/projectai/' : '/';
+
+function toAppPath(pathname: string): string {
+  return pathname.replace(/^\/projectai(?=\/|$)/, '') || '/';
+}
+
 function isUnknownPath(pathname: string): boolean {
-  const appPath = pathname.replace(/^\/projectai(?=\/|$)/, '') || '/';
+  const appPath = toAppPath(pathname);
   return appPath !== '/' && appPath !== '/index.html';
 }
 export default function App() {
@@ -262,9 +270,9 @@ export default function App() {
 
   const navigateHome = (enterWorkspace = false) => {
     setActiveErrorCode(null);
-    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
-      window.history.pushState({}, '', '/');
-      setCurrentPath('/');
+    if (typeof window !== 'undefined' && toAppPath(window.location.pathname) !== '/') {
+      window.history.pushState({}, '', BASE_PATH);
+      setCurrentPath(BASE_PATH);
     }
     if (enterWorkspace) {
       setState((prev) => ({ ...prev, hasEnteredWorkspace: true }));
@@ -280,7 +288,7 @@ export default function App() {
 
   const hasSavedData = state.folders.length > 0 || state.projects.length > 0;
   const isNotFound = isUnknownPath(currentPath);
-  const pathErrorMatch = currentPath.match(/^\/error\/(\d{3})$/);
+  const pathErrorMatch = toAppPath(currentPath).match(/^\/error\/(\d{3})$/);
   const resolvedErrorCode =
     activeErrorCode ??
     (pathErrorMatch ? Number(pathErrorMatch[1]) : isNotFound ? 404 : null);
