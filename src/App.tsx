@@ -91,11 +91,40 @@ export default function App() {
   const [logoTapCount, setLogoTapCount] = useState(0);
   const [secretToast, setSecretToast] = useState<string | null>(null);
 
+  // Fons d'imatge disponibles: només s'ofereixen els que realment es poden carregar.
+  // Si no se'n pot carregar cap, el selector de fons desapareix.
+  const [availableBackdropIds, setAvailableBackdropIds] = useState<string[]>(['blank']);
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.all(
+      PROJECTAI_BACKDROPS.map(
+        (bg) =>
+          new Promise<string | null>((resolve) => {
+            if (!bg.imageUrl) return resolve(bg.id);
+            const img = new Image();
+            img.onload = () => resolve(bg.id);
+            img.onerror = () => resolve(null);
+            img.src = bg.imageUrl;
+          })
+      )
+    ).then((ids) => {
+      if (!cancelled) setAvailableBackdropIds(ids.filter((id): id is string => id !== null));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const selectableBackdrops = useMemo(
+    () => PROJECTAI_BACKDROPS.filter((b) => availableBackdropIds.includes(b.id)),
+    [availableBackdropIds]
+  );
+
   const activeBackdrop = useMemo(
     () =>
-      PROJECTAI_BACKDROPS.find((b) => b.id === state.backdropId) ??
-      PROJECTAI_BACKDROPS[0],
-    [state.backdropId]
+      selectableBackdrops.find((b) => b.id === state.backdropId) ?? PROJECTAI_BACKDROPS[0],
+    [state.backdropId, selectableBackdrops]
   );
 
   useEffect(() => {
@@ -642,23 +671,27 @@ export default function App() {
                           ))}
                         </div>
 
+                        {selectableBackdrops.length > 1 && (
+                        <>
                         <label htmlFor="backdrop-picker" className="sr-only">
                           Fons atmosfèric
                         </label>
                         <select
                           id="backdrop-picker"
-                          value={state.backdropId}
+                          value={activeBackdrop.id}
                           onChange={(e) =>
                             setState((prev) => ({ ...prev, backdropId: e.target.value }))
                           }
                           className="px-3 py-1.5 rounded-xl bg-white/55 dark:bg-slate-900/60 border border-white/60 dark:border-white/15 text-xs font-semibold text-slate-900 dark:text-white cursor-pointer"
                         >
-                          {PROJECTAI_BACKDROPS.map((bg) => (
+                          {selectableBackdrops.map((bg) => (
                             <option key={bg.id} value={bg.id}>
                               Fons: {bg.name}
                             </option>
                           ))}
                         </select>
+                        </>
+                        )}
                       </div>
                     </div>
 
