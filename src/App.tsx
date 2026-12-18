@@ -11,7 +11,6 @@ import { ProjectStudio } from './components/ProjectStudio';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import {
   GelatinAiAction,
-  PROJECTAI_BACKDROPS,
   Project,
   ProjectStatus,
   ProjectaiState,
@@ -41,8 +40,9 @@ import {
 } from './utils/projectaiStore';
 import { advanceKonamiBuffer } from './utils/secretEasterEggs';
 import { runGelatinNaturalAction } from './utils/gelatinNaturalEngine';
+import { PROJECTAI_BACKDROPS } from './utils/backdrops';
 
-// L'app pot viure a l'arrel (projectai.mehillana.cat) o a /projectai/ (GitHub Pages)
+// L'app pot viure a l'arrel (projectai.mehillana.cat) o dins de la carpeta /projectai/
 const BASE_PATH =
   typeof window !== 'undefined' && /^\/projectai(?=\/|$)/.test(window.location.pathname) ? '/projectai/' : '/';
 

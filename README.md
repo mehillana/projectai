@@ -61,23 +61,18 @@ npm install
 npm run dev
 ```
 
-Obre l’adreça que indiqui el servidor; per defecte és `http://localhost:3000`.
+Obre l’adreça que indiqui Vite al terminal.
 
-### Compilar i executar
+### Compilar
 
-```bash
-npm run build
-npm start
-```
-
-En producció, el servidor Express publica els fitxers compilats de `dist/`. Per comprovar els tipus TypeScript i compilar:
+La carpeta `dist/` resultant és una web estàtica que es pot servir des de qualsevol servidor web. Per comprovar els tipus TypeScript i compilar:
 
 ```bash
 npm run lint
 npm run build
 ```
 
-No cal configurar cap variable d’entorn per executar localment les funcions descrites en aquest README. El fitxer `.env.example` documenta variables d’entorn de l’entorn d’AI Studio.
+No cal configurar cap variable d’entorn.
 
 ## Dades i privacitat
 
@@ -89,7 +84,6 @@ Els fitxers grans poden no cabre al límit d’emmagatzematge del navegador: les
 
 - **Interfície:** React 19 i TypeScript.
 - **Desenvolupament i compilació:** Vite 8 amb els connectors de React i Tailwind CSS 4.
-- **Servidor:** Express i `tsx` per servir Vite en desenvolupament i els recursos compilats en producció.
 - **Interfície visual:** Tailwind CSS, Motion i Lucide React.
 - **Emmagatzematge:** `localStorage` del navegador.
 - **PWA:** Web App Manifest i Service Worker.
@@ -106,7 +100,6 @@ Els fitxers grans poden no cabre al límit d’emmagatzematge del navegador: les
 │   ├── App.tsx             Estat i flux principal de l’aplicació
 │   ├── main.tsx            Punt d’entrada de React i registre del Service Worker
 │   └── index.css           Estils globals
-├── server.ts               Servidor Express i integració amb Vite
 ├── vite.config.ts          Configuració de Vite, React i Tailwind
 └── package.json            Dependències i ordres npm
 ```

@@ -1,4 +1,4 @@
-name: Deploy Vite app to GitHub Pages
+name: Publica la web
 
 on:
   push:
