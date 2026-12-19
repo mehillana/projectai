@@ -40,7 +40,6 @@ import {
 } from './utils/projectaiStore';
 import { advanceKonamiBuffer } from './utils/secretEasterEggs';
 import { runGelatinNaturalAction } from './utils/gelatinNaturalEngine';
-import { PROJECTAI_BACKDROPS } from './utils/backdrops';
 
 // L'app pot viure a l'arrel (projectai.mehillana.cat) o dins de la carpeta /projectai/
 const BASE_PATH =
@@ -79,7 +78,6 @@ export default function App() {
   const [openProjectId, setOpenProjectId] = useState<string | null>(null);
   const [selectedDocId, setSelectedDocId] = useState<string | null>(null);
   const [isNewProjectOpen, setIsNewProjectOpen] = useState(false);
-  const [backdropImageError, setBackdropImageError] = useState(false);
 
   // Starter Project 1-Click Natural-Language Engine (zero API)
   const [starterTopicInput, setStarterTopicInput] = useState('');
@@ -91,59 +89,15 @@ export default function App() {
   const [logoTapCount, setLogoTapCount] = useState(0);
   const [secretToast, setSecretToast] = useState<string | null>(null);
 
-  // Fons d'imatge disponibles: només s'ofereixen els que realment es poden carregar.
-  // Si no se'n pot carregar cap, el selector de fons desapareix.
-  const [availableBackdropIds, setAvailableBackdropIds] = useState<string[]>(['blank']);
-
-  useEffect(() => {
-    let cancelled = false;
-    Promise.all(
-      PROJECTAI_BACKDROPS.map(
-        (bg) =>
-          new Promise<string | null>((resolve) => {
-            if (!bg.imageUrl) return resolve(bg.id);
-            const img = new Image();
-            img.onload = () => resolve(bg.id);
-            img.onerror = () => resolve(null);
-            img.src = bg.imageUrl;
-          })
-      )
-    ).then((ids) => {
-      if (!cancelled) setAvailableBackdropIds(ids.filter((id): id is string => id !== null));
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const selectableBackdrops = useMemo(
-    () => PROJECTAI_BACKDROPS.filter((b) => availableBackdropIds.includes(b.id)),
-    [availableBackdropIds]
-  );
-
-  const activeBackdrop = useMemo(
-    () =>
-      selectableBackdrops.find((b) => b.id === state.backdropId) ?? PROJECTAI_BACKDROPS[0],
-    [state.backdropId, selectableBackdrops]
-  );
 
   useEffect(() => {
     saveProjectaiState(state);
   }, [state]);
 
   useEffect(() => {
-    const root = document.documentElement;
-    // Landing always stays pure white; dark class only applies on dark workspace backdrops
-    if (state.hasEnteredWorkspace && activeBackdrop.isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-  }, [activeBackdrop.isDark, state.hasEnteredWorkspace]);
-
-  useEffect(() => {
-    setBackdropImageError(false);
-  }, [activeBackdrop.imageUrl]);
+    // L'espai de treball sempre és clar (els fons d'imatge s'han retirat)
+    document.documentElement.classList.remove('dark');
+  }, []);
 
   useEffect(() => {
     const onPopState = () => setCurrentPath(window.location.pathname);
@@ -331,36 +285,16 @@ export default function App() {
     >
       <GelatinDefs clarity={state.gelatinClarity} />
 
-      {/* Backdrop Rendering: Pure white on Landing/Blank, luminous orbital on Galaxy, or photography */}
+      {/* Fons de l'espai de treball: blanc amb una lleugera llum */}
       {state.hasEnteredWorkspace && (
-        <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none">
-          {activeBackdrop.id === 'blank' ? (
-            <div
-              className="h-full w-full"
-              style={{
-                background:
-                  'radial-gradient(60% 50% at 80% 15%, rgba(226,232,240,0.45) 0%, rgba(255,255,255,0) 70%), #ffffff',
-              }}
-            />
-          ) : !backdropImageError && activeBackdrop.imageUrl ? (
-            <>
-              <img
-                src={activeBackdrop.imageUrl}
-                alt=""
-                referrerPolicy="no-referrer"
-                onError={() => setBackdropImageError(true)}
-                className="h-full w-full object-cover transition-opacity duration-500"
-              />
-              <div
-                className={`absolute inset-0 ${
-                  activeBackdrop.isDark ? 'bg-slate-950/38' : 'bg-white/22'
-                }`}
-              />
-            </>
-          ) : (
-            <div className="h-full w-full bg-white" />
-          )}
-        </div>
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-0 pointer-events-none"
+          style={{
+            background:
+              'radial-gradient(60% 50% at 80% 15%, rgba(226,232,240,0.45) 0%, rgba(255,255,255,0) 70%), #ffffff',
+          }}
+        />
       )}
 
       {secretToast && (
@@ -671,27 +605,6 @@ export default function App() {
                           ))}
                         </div>
 
-                        {selectableBackdrops.length > 1 && (
-                        <>
-                        <label htmlFor="backdrop-picker" className="sr-only">
-                          Fons atmosfèric
-                        </label>
-                        <select
-                          id="backdrop-picker"
-                          value={activeBackdrop.id}
-                          onChange={(e) =>
-                            setState((prev) => ({ ...prev, backdropId: e.target.value }))
-                          }
-                          className="px-3 py-1.5 rounded-xl bg-white/55 dark:bg-slate-900/60 border border-white/60 dark:border-white/15 text-xs font-semibold text-slate-900 dark:text-white cursor-pointer"
-                        >
-                          {selectableBackdrops.map((bg) => (
-                            <option key={bg.id} value={bg.id}>
-                              Fons: {bg.name}
-                            </option>
-                          ))}
-                        </select>
-                        </>
-                        )}
                       </div>
                     </div>
 

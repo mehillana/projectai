@@ -40,7 +40,7 @@ Aquestes funcions s’executen amb un motor local basat en regles; no són una c
 
 ### Una aplicació que s’adapta al teu espai
 
-- Tria entre diversos fons i quatre nivells de transparència.
+- Tria entre quatre nivells de transparència del vidre.
 - Instal·la Projectai com a PWA en navegadors compatibles.
 - La interfície és en català i s’adapta a pantalles petites i grans.
 - Hi ha petits detalls humorístics i easter eggs amagats, perquè planificar tampoc no ha de ser tan seriós.
@@ -94,7 +94,6 @@ Els fitxers grans poden no cabre al límit d’emmagatzematge del navegador: les
 .
 ├── public/                 Manifest, icones i Service Worker de la PWA
 ├── src/
-│   ├── assets/images/      Fons visuals
 │   ├── components/         Landing, tauler, estudi i components d’interfície
 │   ├── utils/              Estat, regles de negoci i motor de llenguatge natural
 │   ├── App.tsx             Estat i flux principal de l’aplicació

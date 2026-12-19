@@ -92,14 +92,6 @@ export interface ProjectaiState {
   hasEnteredWorkspace: boolean;
 }
 
-export interface BackdropTheme {
-  id: string;
-  name: string;
-  imageUrl: string;
-  isDark: boolean;
-  accentHex: string;
-}
-
 
 
 export const FOLDER_TINTS = [
