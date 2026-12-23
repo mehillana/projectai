@@ -199,6 +199,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           {/* Ultra-Gelatinous Colorless White-Glass Specimen (Zero Rectangles!) */}
           <div className="relative flex flex-col items-center justify-center py-4">
+            <img src={`${import.meta.env.BASE_URL}il/projectai-general.webp`} alt="" width={1200} height={848} className="w-full rounded-[34px] border-2 border-white shadow-sm" />
             {/* Soft orbiting colorless gelatin droplets tightly framing the specimen */}
             <div
               aria-hidden="true"
@@ -250,7 +251,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 }
                 setTimeout(() => setOrbGloss((prev) => ({ ...prev, squished: false })), 560);
               }}
-              className={`gelatin-blob gelatin-mega-squish relative w-64 h-64 sm:w-72 sm:h-72 overflow-hidden flex flex-col items-center justify-center p-7 text-center cursor-pointer border-2 border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 ${
+              className={`gelatin-blob gelatin-mega-squish relative -mt-12 w-56 h-56 sm:w-60 sm:h-60 overflow-hidden flex flex-col items-center justify-center p-7 text-center cursor-pointer border-2 border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-950 ${
                 orbGloss.squished ? 'animate-jelly-pop' : ''
               }`}
               style={{
@@ -288,7 +289,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           className="gelatin-white-surface rounded-[34px] p-6 sm:p-8 space-y-5"
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div>
+            <img src={`${import.meta.env.BASE_URL}il/projectai-situat.webp`} alt="" width={800} height={566} loading="lazy" className="w-full max-w-[220px] rounded-2xl" />
+            <div className="md:flex-1">
               <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-950">
                 Situacions absurdes de cada dia (resoltes en gelatina)
               </h2>
