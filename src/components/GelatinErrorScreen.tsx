@@ -38,7 +38,6 @@ export const GelatinErrorScreen: React.FC<GelatinErrorScreenProps> = ({
       className="relative z-10 min-h-screen flex items-center justify-center px-4 py-12"
     >
       <div className="gelatin-surface-strong max-w-2xl w-full rounded-[38px] p-8 sm:p-12 text-center space-y-6">
-        <img src={`${import.meta.env.BASE_URL}il/projectai-error.webp`} alt="" width={800} height={566} className="mx-auto w-full max-w-[260px] rounded-3xl" />
         <button
           type="button"
           onClick={() => {

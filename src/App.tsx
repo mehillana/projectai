@@ -679,9 +679,6 @@ export default function App() {
                   {/* Clean Empty State from the Start */}
                   {filteredProjects.length === 0 ? (
                     <div className="gelatin-surface rounded-[32px] p-14 text-center space-y-5">
-                      {state.projects.length === 0 && (
-                        <img src={`${import.meta.env.BASE_URL}il/projectai-buit.webp`} alt="" width={800} height={566} loading="lazy" className="mx-auto w-full max-w-[280px] rounded-3xl bg-white" />
-                      )}
                       <h2 className="font-display text-2xl font-extrabold text-slate-950 dark:text-white">
                         {state.projects.length === 0
                           ? 'El teu espai Projectai comença net'
