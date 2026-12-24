@@ -711,7 +711,10 @@ export default function App() {
                       <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                         <button
                           type="button"
-                          onClick={() => setIsNewProjectOpen(true)}
+                          onClick={() =>
+                            // Si ja has escrit què vols crear, ho fem servir; si no, s'obre el formulari
+                            starterTopicInput.trim() ? handleCreateStarterNatural() : setIsNewProjectOpen(true)
+                          }
                           data-testid="empty-create-project-btn"
                           className="gelatin-squish inline-flex items-center gap-1.5 px-5 py-2.5 rounded-2xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-bold cursor-pointer"
                         >
