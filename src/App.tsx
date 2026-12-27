@@ -574,36 +574,6 @@ export default function App() {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-2">
-                        <div
-                          role="group"
-                          aria-label="Transparència de la gelatina"
-                          className="flex items-center gap-0.5 p-1 rounded-xl bg-white/40 dark:bg-slate-950/40 border border-white/55 dark:border-white/15"
-                        >
-                          {(
-                            [
-                              { id: 'crystal', label: 'Cristall' },
-                              { id: 'jelly', label: 'Gelatina' },
-                              { id: 'ultra', label: 'Ultra' },
-                              { id: 'silk', label: 'Seda' },
-                            ] as const
-                          ).map((mode) => (
-                            <button
-                              key={mode.id}
-                              type="button"
-                              onClick={() =>
-                                setState((prev) => ({ ...prev, gelatinClarity: mode.id }))
-                              }
-                              aria-pressed={state.gelatinClarity === mode.id}
-                              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
-                                state.gelatinClarity === mode.id
-                                  ? 'bg-white dark:bg-slate-800 text-slate-950 dark:text-white shadow-xs'
-                                  : 'text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
-                              }`}
-                            >
-                              {mode.label}
-                            </button>
-                          ))}
-                        </div>
 
                       </div>
                     </div>
@@ -647,7 +617,7 @@ export default function App() {
                         >
                           <GitMerge className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>
-                            {isMergeMode ? 'Cancel·lar fusió' : 'Fusionar projectes'}
+                            {isMergeMode ? 'Cancel·la' : 'Ajuntar projectes'}
                           </span>
                         </button>
 
@@ -663,7 +633,7 @@ export default function App() {
                             }`}
                           >
                             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                            <span>Fusionar ({mergeSelection.length})</span>
+                            <span>Ajunta ({mergeSelection.length})</span>
                           </button>
                         )}
                       </div>
@@ -686,7 +656,7 @@ export default function App() {
                       </h2>
                       <p className="text-xs sm:text-sm text-slate-800/85 dark:text-slate-200/85 max-w-lg mx-auto leading-relaxed">
                         {state.projects.length === 0
-                          ? 'Cap tasca falsa de mostra, cap text inventat ni cap API. Crea un projecte en blanc i escriu el que vulguis en llenguatge natural.'
+                          ? 'Encara no hi ha cap projecte. Prem «Nou projecte», posa-li un nom i comença a afegir-hi tasques.'
                           : 'Canvia de carpeta, neteja la cerca o crea un projecte nou dins d’aquesta vista.'}
                       </p>
                       <form

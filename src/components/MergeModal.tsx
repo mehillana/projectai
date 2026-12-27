@@ -69,7 +69,7 @@ export const MergeModal: React.FC<MergeModalProps> = ({
               id="merge-modal-title"
               className="font-display text-lg font-bold tracking-tight text-slate-950 dark:text-white"
             >
-              Fusionar projectes en gelatina
+              Ajuntar projectes
             </h2>
           </div>
           <button

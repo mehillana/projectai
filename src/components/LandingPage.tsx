@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  AlertTriangle,
   ArrowRight,
   FileCode2,
   GitBranch,
@@ -22,28 +21,28 @@ const ABSURD_SITUATIONS = [
     time: 'Dilluns 09:02',
     title: 'Tens 47 pestanyes obertes i cap es diu «Projecte Final bo v3_DEFINITIU»',
     punchline:
-      'Aquí tot queda al mateix espai blanc o en òrbita visual: tauler, fitxers i editor sense buscar per carpetes enterrades.',
+      'A Projectai, les tasques, els fitxers i les notes de cada projecte són al mateix lloc. No cal buscar res per carpetes.',
   },
   {
     id: 'undo',
     time: 'Dijous 18:47',
     title: 'Algú ha esborrat mig document mentre prenia el segon cafè del dia',
     punchline:
-      'Control de versions amb màquina del temps: prems restaurar a la v1.2 i com si el drama no hagués passat mai.',
+      'Desa versions del projecte quan vulguis. Si alguna cosa surt malament, tornes a la versió d’abans amb un clic.',
   },
   {
     id: 'chat',
     time: 'Divendres 17:58',
     title: 'Li demanes a un xat d’IA que t’ajudi i et respon amb 6 paràgrafs filosòfics',
     punchline:
-      'Cap xat etern: 4 botons directes de La Gelatina IA que generen fites, redacten documents i ordenen el tauler al segon.',
+      'Sense xats: uns botons d’ajuda creen fites, preparen un document o endrecen el tauler al moment.',
   },
   {
     id: 'merge',
     time: 'Dissabte 01:14',
     title: 'Dos projectes bessons acaben lluitant per veure quin sobreviu',
     punchline:
-      'Arrossega un projecte damunt l’altre, es fonen com dues gotes de gelatina transparent i conserven cada arxiu i fita.',
+      'Arrossega un projecte damunt de l’altre i s’ajunten en un de sol, sense perdre cap fitxer ni cap tasca.',
   },
 ] as const;
 
@@ -64,7 +63,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         ? 'Prou pessigolles, que tinc un sprint demà!'
         : orbGloss.tickles >= 1
           ? 'Bloop. Sí, soc ridículament elàstica.'
-          : 'Toca’m per comprovar la gelatina';
+          : 'Toca’m';
 
   const currentSituation = ABSURD_SITUATIONS[activeSituationIdx];
 
@@ -98,7 +97,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               href="#capacitats"
               className="hover:text-slate-950 transition-colors whitespace-nowrap shrink-0"
             >
-              Estudi visual
+              Què hi pots fer
             </a>
             <a
               href="#situacions"
@@ -116,7 +115,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               href="#botons-ia"
               className="hover:text-slate-950 transition-colors whitespace-nowrap shrink-0"
             >
-              Botons IA
+              Ajudes ràpides
             </a>
           </nav>
 
@@ -154,8 +153,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             }}
             className="inline-flex items-center gap-2 text-[11px] font-medium text-slate-600 px-3 py-1 rounded-full bg-slate-50/90 border border-slate-200/75 cursor-pointer"
           >
-            <AlertTriangle className="w-3 h-3 text-slate-700 shrink-0" aria-hidden="true" />
-            <span>Atenció: aquesta landing podria ser massa gelatinosa</span>
+            <Sparkles className="w-3 h-3 text-slate-700 shrink-0" aria-hidden="true" />
+            <span>Gratuït · Sense compte · Es guarda al teu navegador</span>
           </button>
         </div>
 
@@ -163,20 +162,21 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section className="gelatin-white-surface rounded-[42px] p-7 sm:p-12 grid grid-cols-1 lg:grid-cols-[1.24fr_0.76fr] gap-8 items-center">
           <div className="space-y-6">
             <p className="text-xs font-semibold tracking-tight text-slate-600">
-              Perquè un full de càlcul trist no es mereix els teus somnis
+              Organitzador de projectes, en català
             </p>
 
             <h1
               className="font-display font-extrabold tracking-tight text-slate-950 leading-[1.03]"
               style={{ fontSize: 'clamp(2.4rem, 4.6vw, 4rem)', textWrap: 'balance' }}
             >
-              La forma més absurda amb la que havies planificat un projecte. I funciona!
+              Organitza els teus projectes en un sol lloc.
             </h1>
 
             <p className="text-sm sm:text-base leading-relaxed text-slate-700 max-w-2xl">
-              Un espai blanc net, obert i tan transparent que quasi rellisca: arrossega tasques
-              en òrbita, exposa fitxers a primera vista, escriu directament a l’editor i prem
-              botons de <strong>La Gelatina IA</strong> sense patir xats eterns.
+              Projectai és un espai gratuït per planificar qualsevol projecte: un treball de
+              l’escola, una festa, una web o un llibre. Hi poses les tasques en columnes
+              (<strong>Per fer</strong>, <strong>En curs</strong> i <strong>Fet</strong>), hi guardes fitxers i
+              notes, i en pots desar versions per tornar enrere quan vulguis.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -192,7 +192,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
               <span className="text-xs font-medium text-slate-600">
-                Comença buit de debò. Zero tasques falses de «Comprar llet».
+                Comences amb l’espai buit. No cal crear cap compte.
               </span>
             </div>
           </div>
@@ -229,7 +229,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             <button
               type="button"
-              aria-label="Toca la mostra de gelatina transparent"
+              aria-label="Toca la bola"
               onPointerMove={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 setOrbGloss((prev) => ({
@@ -273,7 +273,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 aria-hidden="true"
               />
               <span className="relative font-display text-base font-extrabold text-slate-950">
-                Espai obert i gelatinós
+                Un espai net i clar
               </span>
               <span className="relative text-xs font-medium text-slate-700 mt-1 max-w-[185px]">
                 {blobCaption}
@@ -290,10 +290,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-950">
-                Situacions absurdes de cada dia (resoltes en gelatina)
+                Problemes de cada dia, resolts
               </h2>
               <p className="text-xs text-slate-600">
-                Tria quina catàstrofe d’oficina t’ha passat avui i comprova què passa aquí dins.
+                Tria una situació i mira com t’ajuda Projectai.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -325,7 +325,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </h3>
             </div>
             <div className="rounded-[24px] bg-slate-50/75 border border-white p-6 space-y-2">
-              <p className="text-xs font-bold text-slate-950">Solució en vidre transparent</p>
+              <p className="text-xs font-bold text-slate-950">Com t’ajuda Projectai</p>
               <p className="text-sm text-slate-700 leading-relaxed">
                 {currentSituation.punchline}
               </p>
@@ -337,26 +337,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <section id="capacitats" className="space-y-5">
           <div className="gelatin-white-surface rounded-[26px] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h2 className="font-display text-2xl font-extrabold tracking-tight text-slate-950">
-              Menys clics absurds, més feina visual
+              Què hi pots fer
             </h2>
             <p className="text-xs font-medium text-slate-600">
-              Galàxia visual, espai blanc net, fitxers visibles, editor en directe i botons d’IA
+              Tasques, fitxers, notes, versions i ajudes ràpides
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <article className="md:col-span-2 gelatin-white-surface gelatin-mega-squish rounded-[30px] p-7 space-y-3">
               <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-                <span>01. Arrossegament visual i galàxia</span>
+                <span>01. Tasques</span>
                 <Move className="w-4 h-4" aria-hidden="true" />
               </div>
               <h3 className="font-display text-lg font-bold text-slate-950">
-                Posa tasques en òrbita o mou-les com post-its de vidre pur
+                Tasques en columnes o en un mapa
               </h3>
               <p className="text-xs sm:text-sm leading-relaxed text-slate-700 max-w-2xl">
-                Obre un projecte i tria entre el tauler dinàmic en blanc o la constel·lació en
-                òrbita: arrossega targetes de «Per fer» a «En curs» i «Fet», deixa caure arxius i
-                fusiona projectes arrossegant l’un damunt l’altre.
+                Mou les tasques de «Per fer» a «En curs» i a «Fet», o mira-les totes en un mapa de
+                punts. També pots ajuntar dos projectes arrossegant-ne un damunt de l’altre.
               </p>
             </article>
 
@@ -365,15 +364,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               className="gelatin-white-surface gelatin-mega-squish rounded-[30px] p-7 space-y-3"
             >
               <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-                <span>02. Fitxers visibles i editor</span>
+                <span>02. Fitxers i notes</span>
                 <FileCode2 className="w-4 h-4" aria-hidden="true" />
               </div>
               <h3 className="font-display text-lg font-bold text-slate-950">
-                Res amagat dins carpetes misterioses
+                Tot a la vista
               </h3>
               <p className="text-xs sm:text-sm leading-relaxed text-slate-700">
-                Imatges, codi i notes es veuen al moment al mur del projecte, al costat d’un
-                editor en viu que desa cada paraula sense botó de guardar.
+                Les imatges, els documents i les notes es veuen al mur del projecte. L’editor de
+                text desa cada paraula sol, sense haver de prémer «Desa».
               </p>
             </article>
 
@@ -382,15 +381,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               className="gelatin-white-surface gelatin-mega-squish rounded-[30px] p-7 space-y-3"
             >
               <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-                <span>03. Control de versions</span>
+                <span>03. Versions</span>
                 <GitBranch className="w-4 h-4" aria-hidden="true" />
               </div>
               <h3 className="font-display text-lg font-bold text-slate-950">
-                Màquina del temps per quan la lies
+                Torna enrere quan vulguis
               </h3>
               <p className="text-xs sm:text-sm leading-relaxed text-slate-700">
-                Desa instantànies etiquetades i restaura tot el tauler, els fitxers i els
-                documents en un clic si l’experiment ha anat massa lluny.
+                Desa una còpia del projecte amb un nom i recupera-la més endavant, amb les tasques,
+                els fitxers i els documents tal com estaven.
               </p>
             </article>
 
@@ -399,15 +398,15 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               className="md:col-span-2 gelatin-white-surface gelatin-mega-squish rounded-[30px] p-7 space-y-3"
             >
               <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-                <span>04. Botons directes de La Gelatina IA</span>
+                <span>04. Ajudes ràpides</span>
                 <Sparkles className="w-4 h-4" aria-hidden="true" />
               </div>
               <h3 className="font-display text-lg font-bold text-slate-950">
-                Cap xat infinit: botons concrets que executen feina real
+                Botons que fan la feina per tu
               </h3>
               <p className="text-xs sm:text-sm leading-relaxed text-slate-700 max-w-2xl">
-                Prem «3 fites en blanc», «Document en blanc», «Organitzar tauler» o «Desar
-                versió amb resum» i mira com treballa al moment dins el teu projecte sense APIs.
+                Prem «3 fites en blanc», «Document en blanc», «Organitzar tauler» o «Desar versió
+                amb resum» i ho fa al moment, dins del teu projecte. No envia res a internet.
               </p>
             </article>
           </div>
@@ -426,37 +425,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <span>
               {footerClicks >= 3
                 ? 'Ssshhh... has trobat el peu de pàgina amb sentit de l’humor.'
-                : 'Projectai · Vidre gelatinós transparent i Mona Sans'}
+                : 'Projectai · Organitzador de projectes de /mehillana'}
             </span>
           </button>
 
           <div className="flex flex-wrap items-center gap-3">
             <PWAInstallButton />
-            {onTriggerErrorPreview && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => onTriggerErrorPreview(404)}
-                  className="text-xs font-medium text-slate-600 hover:underline cursor-pointer"
-                >
-                  Error 404
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onTriggerErrorPreview(418)}
-                  className="text-xs font-medium text-slate-600 hover:underline cursor-pointer"
-                >
-                  Error 418
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onTriggerErrorPreview(500)}
-                  className="text-xs font-medium text-slate-600 hover:underline cursor-pointer"
-                >
-                  Error 500
-                </button>
-              </>
-            )}
             <button
               type="button"
               onClick={onEnterWorkspace}

@@ -593,7 +593,7 @@ export const ProjectStudio: React.FC<ProjectStudioProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold text-slate-950 dark:text-white flex items-center gap-1.5 mr-1">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Accions de La Gelatina:</span>
+                <span>Ajudes ràpides:</span>
               </span>
 
               {(

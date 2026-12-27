@@ -236,7 +236,7 @@ export const FolderSidebar: React.FC<FolderSidebarProps> = ({
       </nav>
 
       <p className="px-1 text-[11px] leading-relaxed text-slate-700/85 dark:text-slate-300/80">
-        Arrossega qualsevol projecte sobre una carpeta per organitzar-lo o sobre un altre projecte per fusionar-los.
+        Arrossega qualsevol projecte sobre una carpeta per organitzar-lo o sobre un altre projecte per ajuntar-los.
       </p>
     </aside>
   );

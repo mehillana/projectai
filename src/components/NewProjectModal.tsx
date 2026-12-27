@@ -187,9 +187,9 @@ export const NewProjectModal: React.FC<NewProjectModalProps> = ({
 
           <div>
             <span className="block text-xs font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
-              Color de gelatina
+              Color del projecte
             </span>
-            <div className="flex items-center gap-2" role="radiogroup" aria-label="Color de gelatina">
+            <div className="flex items-center gap-2" role="radiogroup" aria-label="Color del projecte">
               {FOLDER_TINTS.map((t) => (
                 <button
                   key={t.hex}
